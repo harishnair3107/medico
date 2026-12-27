@@ -217,11 +217,11 @@ export default function Login({ onLogin }) {
   ];
 
   return (
-    <main className="dl-root relative min-h-screen overflow-hidden flex items-center justify-center p-4 bg-white">
+    <main className="dl-root relative min-h-[100svh] overflow-hidden flex items-center justify-center p-4 sm:p-6 bg-white">
       <style>{css}</style>
 
       {/* Floating medical crosses */}
-      <div aria-hidden="true" className="absolute inset-0 pointer-events-none">
+      <div aria-hidden="true" className="absolute inset-0 overflow-hidden pointer-events-none">
         {Array.from({ length: 14 }, (_, i) => (
           <span
             key={i}
@@ -238,27 +238,27 @@ export default function Login({ onLogin }) {
         ))}
       </div>
 
-      <div ref={shakeRef} className="relative w-full max-w-md">
+      <div ref={shakeRef} className="relative w-full max-w-sm sm:max-w-md">
         <div className="dl-rise" onMouseMove={tilt} onMouseLeave={untilt}>
           <div ref={cardRef} className="dl-tilt relative overflow-hidden rounded-3xl bg-white shadow-2xl shadow-rose-300/60">
-            <header className="relative bg-gradient-to-br from-rose-600 to-red-700 pt-8 text-center text-white">
-              <div className="relative mx-auto h-20 w-20">
+            <header className="relative bg-gradient-to-br from-rose-600 to-red-700 px-5 pt-7 text-center text-white sm:px-8 sm:pt-8">
+              <div className="relative mx-auto h-16 w-16 sm:h-20 sm:w-20">
                 <span className="dl-ring absolute inset-0 rounded-full bg-white/50" />
                 <span className="dl-orbit absolute -inset-2 rounded-full border-2 border-transparent border-t-white" />
                 <div className="relative flex h-full w-full items-center justify-center rounded-full bg-white">
-                  <svg viewBox="0 0 24 24" className="dl-beat h-10 w-10 fill-rose-600" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" className="dl-beat h-8 w-8 fill-rose-600 sm:h-10 sm:w-10" aria-hidden="true">
                     <path d="M12 21S3 15.5 3 9a4.8 4.8 0 0 1 9-2.6A4.8 4.8 0 0 1 21 9c0 6.500-9 12-9 12z" />
                   </svg>
                 </div>
               </div>
-              <h1 className="mt-5 min-h-[2rem] text-xl font-semibold" aria-label={GREETING}>
+              <h1 className="mt-4 min-h-[2rem] text-lg font-semibold leading-snug text-white sm:mt-5 sm:text-xl" aria-label={GREETING}>
                 {typed}
                 <span className="dl-caret">|</span>
               </h1>
-              <canvas ref={canvasRef} aria-hidden="true" className="block h-20 w-full" />
+              <canvas ref={canvasRef} aria-hidden="true" className="block h-16 w-full sm:h-20" />
             </header>
 
-            <form onSubmit={submit} noValidate className="px-8 pb-8 pt-4">
+            <form onSubmit={submit} noValidate className="px-6 pb-7 pt-4 sm:px-8 sm:pb-8 sm:pt-5">
               {fields.map((f, i) => (
                 <div key={f.id} className="dl-item relative mt-4" style={{ animationDelay: `${0.35 + i * 0.15}s` }}>
                   <input
@@ -269,16 +269,16 @@ export default function Login({ onLogin }) {
                     placeholder=" "
                     value={f.value}
                     onChange={type(f.set)}
-                    className={`dl-input w-full border-b border-slate-300 bg-transparent pb-2 pt-5 text-slate-900 outline-none ${f.id === "password" ? "pr-9" : ""}`}
+                    className={`dl-input w-full border-b border-slate-300 bg-transparent pb-2 pt-5 text-base text-slate-900 outline-none ${f.id === "password" ? "pr-10" : ""}`}
                   />
-                  <label htmlFor={f.id} className="dl-label">{f.label}</label>
+                  <label htmlFor={f.id} className="dl-label text-base">{f.label}</label>
                   {f.id === "password" && (
                     <button
                       type="button"
                       onClick={() => setShowPassword((v) => !v)}
                       aria-label={showPassword ? "Hide password" : "Show password"}
                       aria-pressed={showPassword}
-                      className="absolute bottom-2 right-0 flex h-7 w-7 items-center justify-center rounded-full text-slate-400 transition hover:text-rose-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-rose-600"
+                      className="absolute bottom-1 right-0 flex h-9 w-9 items-center justify-center rounded-full text-slate-400 transition hover:text-rose-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-rose-600"
                     >
                       {showPassword ? <FaEyeSlash aria-hidden="true" /> : <FaEye aria-hidden="true" />}
                     </button>
@@ -287,14 +287,14 @@ export default function Login({ onLogin }) {
                 </div>
               ))}
 
-              <p role="alert" className="mt-3 min-h-[1.25rem] text-sm text-red-700">{error}</p>
+              <p role="alert" className="mt-3 min-h-[1.25rem] text-left text-sm text-red-700">{error}</p>
 
               <div className="dl-item" style={{ animationDelay: ".65s" }}>
                 <button
                   type="submit"
                   onClick={ripple}
                   disabled={status !== "idle"}
-                  className="dl-btn relative mt-2 flex w-full items-center justify-center gap-2 overflow-hidden rounded-xl bg-rose-600 py-3.5 font-semibold text-white shadow-lg shadow-rose-300 transition hover:-translate-y-0.5 hover:bg-rose-700 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rose-700"
+                  className="dl-btn relative mt-2 flex w-full items-center justify-center gap-2 overflow-hidden rounded-xl bg-rose-600 py-3.5 text-base font-semibold text-white shadow-lg shadow-rose-300 transition hover:-translate-y-0.5 hover:bg-rose-700 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rose-700"
                 >
                   {status === "loading" && (
                     <span className="dl-spin h-5 w-5 rounded-full border-2 border-white/40 border-t-white" />
@@ -316,12 +316,12 @@ export default function Login({ onLogin }) {
       </div>
 
       {status === "success" && (
-        <div role="status" className="dl-wipe fixed inset-0 z-50 flex flex-col items-center justify-center bg-rose-600 text-white">
-          <svg viewBox="0 0 52 52" className="h-28 w-28 fill-none stroke-white" strokeWidth="3" strokeLinecap="round">
+        <div role="status" className="dl-wipe fixed inset-0 z-50 flex flex-col items-center justify-center bg-rose-600 px-6 text-center text-white">
+          <svg viewBox="0 0 52 52" className="h-24 w-24 fill-none stroke-white sm:h-28 sm:w-28" strokeWidth="3" strokeLinecap="round">
             <circle cx="26" cy="26" r="23" pathLength="100" className="dl-draw" />
             <path d="M15 27l8 8 15-17" pathLength="100" className="dl-draw" />
           </svg>
-          <p className="dl-item mt-6 px-6 text-center text-2xl font-semibold break-words max-w-full" style={{ animationDelay: ".9s" }}>
+          <p className="dl-item mt-6 max-w-full break-words text-xl font-semibold sm:text-2xl" style={{ animationDelay: ".9s" }}>
             Signed in. Welcome, {username.trim()}.
           </p>
         </div>
